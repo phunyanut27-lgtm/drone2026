@@ -5,176 +5,145 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>คู่มือบินโดรนในญี่ปุ่นสำหรับมือใหม่</title>
 <meta name="description" content="เรียนรู้กฎการบินโดรนในญี่ปุ่นและฝึกบังคับโดรนด้วยเครื่องจำลอง Three.js">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@400..750&amp;family=Noto+Serif+Thai:wght@700&amp;display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#f9efd9;
-  --ink:#361d17;
-  --sub:#644539;
-  --line:#d2b888;
-  --red:#741e24;
-  --gold:#ebc782;
-  --night:#2b1416;
-  --mono:"Courier New",monospace;
-  --thai:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;
-  --display:"Noto Serif Thai","Browallia New","Leelawadee UI",Tahoma,serif;
+  --paper:#f8f7f3;
+  --surface:#fff;
+  --ink:#202740;
+  --sub:#535c6d;
+  --line:#e0e1e9;
+  --indigo:#354577;
+  --indigo-dark:#24335f;
+  --indigo-soft:#edf0f8;
+  --clay:#91513c;
+  --shadow:0 16px 44px #2534540c;
+  --mono:ui-monospace,monospace;
+  --thai:"Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;
+  --display:"Noto Serif Thai",Loma,"Leelawadee UI",Tahoma,serif;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;scroll-padding-top:24px}
-body{margin:0;background:linear-gradient(110deg,#fcf5e6,var(--paper) 68%,#f5e6ca);color:var(--ink);font-family:var(--thai);line-height:1.75}
-a{color:inherit;text-underline-offset:.22em}
+body{margin:0;color:var(--ink);background:var(--paper);font-family:var(--thai);line-height:1.75}
+a{color:inherit;text-underline-offset:.24em}
 button{font:inherit;cursor:pointer}
-:focus-visible{outline:3px solid #a87128;outline-offset:4px}
-.wrap{width:min(1190px,calc(100% - 64px));margin-inline:auto}
-header{background:#291316;color:#fff0d4;border-top:3px solid #a77539}
-header::after,footer::before{
-  content:"";
-  display:block;
-  height:26px;
-  background:var(--border-motif,none) center / 42px 22px repeat-x #50171d;
-  border-block:1px solid #b78849;
-}
-.bar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
-.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.45rem;font-weight:800;text-decoration:none}
-.brand span{display:block;width:36px;height:36px;background:var(--flower-motif,none) center / contain no-repeat}
-nav{display:flex;flex-wrap:wrap;gap:clamp(12px,3vw,38px);font-size:.88rem;font-weight:700}
-nav a{text-decoration:none}
-nav a:hover{color:var(--gold);text-decoration:underline}
-.hero{
-  display:flow-root;
-  color:#fff0d4;
-  background:radial-gradient(ellipse at 24% 34%,#792129 0%,#591823 42%,#381318 100%);
-  border-bottom:3px double #b78849;
-}
-.hero-inner{
-  position:relative;
-  isolation:isolate;
-  display:grid;
-  grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);
-  gap:clamp(28px,5vw,76px);
-  align-items:center;
-  justify-items:stretch;
-  margin-block:20px;
-  padding:clamp(30px,5.5vw,74px) clamp(19px,4vw,60px);
-  border:1px solid #ba8b4d;
-  outline:1px solid #ba8b4d70;
-  outline-offset:5px;
-}
-.hero-inner::before,.hero-inner::after{
-  content:"";
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  background:var(--corner-motif,none) top left / clamp(84px,16vw,220px) auto no-repeat;
-  pointer-events:none;
-  opacity:.72;
-}
-.hero-inner::after{transform:scaleX(-1)}
-.hero-ornament{
-  position:absolute;
-  z-index:-1;
-  inset:0;
-  background:var(--corner-motif,none) top left / clamp(84px,16vw,220px) auto no-repeat;
-  transform:scale(-1);
-  opacity:.72;
-  pointer-events:none;
-}
-.hero-ornament::before{
-  content:"";
-  position:absolute;
-  inset:0;
-  background:inherit;
-  transform:scale(-1,1);
-}
-.eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 12px;color:var(--gold);font-size:.9rem;font-weight:800}
-.eyebrow::before{content:"";width:24px;height:24px;background:var(--flower-motif,none) center / contain no-repeat}
+:focus-visible{outline:3px solid #697bb7;outline-offset:4px}
+.wrap{width:min(1190px,calc(100% - 72px));margin-inline:auto}
+header{background:var(--surface);border-bottom:1px solid var(--line)}
+.bar{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:12px 24px}
+.brand{display:inline-flex;align-items:center;gap:11px;font-size:1.06rem;font-weight:750;text-decoration:none}
+.brand span{width:38px;height:38px;border-radius:12px;background:var(--flower-motif,none) center / 24px no-repeat var(--indigo-soft);flex:none}
+nav{display:flex;flex-wrap:wrap;gap:4px clamp(6px,1.5vw,20px);font-size:.9rem;font-weight:600}
+nav a{padding:7px 8px;border-radius:8px;text-decoration:none;color:var(--sub)}
+nav a:hover{color:var(--indigo-dark);background:var(--indigo-soft)}
 h1,h2,h3,p{margin-top:0}
-h1,h2,h3{font-family:var(--display)}
-h1{font-size:clamp(2.45rem,5.05vw,4.65rem);line-height:1.18;margin-bottom:20px}
-h1 span{display:block;color:var(--gold);margin-top:.1em}
-.lede{color:#f7e1c5;max-width:42ch;margin-bottom:27px}
-.actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px}
-.actions>a:not(.cta):hover{color:var(--gold)}
-.cta,.sim button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:750}
-.cta{color:#371915;background:linear-gradient(#f4d69a,#d9ac5f);border:1px solid #f1d49a;outline:1px solid #bd8a45;outline-offset:3px;padding:10px 17px}
-.cta:hover{background:#f6dfa9}
-.cta:focus-visible{outline:3px solid #fff1cc}
-.sim{min-width:0;background:var(--night);color:#fff3d8;border:1px solid #dfb46e;outline:1px solid #b788497f;outline-offset:4px;box-shadow:0 14px 26px #250b10a0}
-.sim-head,.sim-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px}
-.sim-head{border-bottom:1px solid #9c734a;font-size:.85rem;font-weight:800;background:#3d1b1c}
-.live{font-size:.77rem;font-weight:800;color:#f0cc8c;white-space:nowrap}
-.live::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:8px}
-.viewport{position:relative;aspect-ratio:1.62;background:linear-gradient(#372024,#714638);overflow:hidden}
-.map-position{position:absolute;z-index:1;inset:auto 10px 48px auto;display:grid;justify-items:end;gap:4px;pointer-events:none;color:#fff2d9;font:700 .68rem var(--mono)}
-.map-position span:not(:empty){background:#2b1416e0;padding:4px 6px}
-.map-credit{padding:2px 12px 9px;font-size:.71rem;color:#ebd8b9}
+h1,h2{font-family:var(--display);font-weight:700}
+h1{font-size:clamp(2.55rem,5.3vw,4.85rem);line-height:1.16;margin-bottom:20px}
+h1 span{display:block;color:var(--indigo);margin-top:.08em}
+h2{font-size:clamp(1.8rem,3.5vw,2.8rem);line-height:1.35;margin-bottom:12px}
+h3{font-size:1.12rem;line-height:1.55;margin-bottom:8px}
+.eyebrow{display:flex;align-items:center;gap:10px;color:var(--clay);font-size:.85rem;font-weight:700;margin-bottom:14px}
+.eyebrow::before{content:"";width:22px;height:1px;background:currentColor}
+.lede,.muted,.card p{color:var(--sub)}
+.lede{max-width:38ch;font-size:clamp(1rem,1.5vw,1.13rem);margin-bottom:25px}
+.hero{padding-block:clamp(36px,6vw,82px)}
+.hero-inner,.sim-layout{display:grid;grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr);align-items:center;gap:clamp(28px,5vw,72px)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.cta,.secondary-action{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:9px 17px;border:1px solid transparent;border-radius:10px;font-weight:700;text-decoration:none}
+.cta{color:#fff;background:var(--indigo)}
+.cta:hover{background:var(--indigo-dark)}
+.secondary-action{color:var(--indigo-dark);border-color:#cbd1e1}
+.secondary-action:hover{background:var(--indigo-soft)}
+.hero-visual{position:relative;isolation:isolate;margin:0;padding:0 15px 15px 0}
+.hero-visual::before{content:"";position:absolute;z-index:-1;inset:15px 0 0 15px;border-radius:24px;background:var(--flower-motif,none) center / 35px repeat var(--indigo-soft)}
+.video-preview{display:grid;place-items:center;position:relative;text-decoration:none;border-radius:22px}
+.hero-photo,.video-player{display:block;width:100%;height:auto;min-height:200px;aspect-ratio:16/9;border:0;border-radius:22px;box-shadow:var(--shadow)}
+.hero-photo{object-fit:cover}
+.video-player{background:#202a45}
+.play-icon{position:absolute;display:grid;place-items:center;width:66px;height:52px;border-radius:15px;background:var(--indigo-dark);color:#fff;font-size:1.4rem;box-shadow:0 6px 22px #20274055}
+.video-preview:hover .play-icon{background:var(--indigo)}
+.hero-visual figcaption{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 16px;padding:9px 12px;background:var(--paper);color:var(--sub);font-size:.8rem}
+.video-link{font-weight:700;color:var(--indigo-dark)}
+.video-link:hover,.sources a:hover{color:var(--clay)}
+.sim-section{background:#f0f2f7;border-block:1px solid var(--line);padding-block:clamp(32px,5vw,66px)}
+.sim-intro{align-self:start;padding-top:clamp(24px,5vw,70px)}
+.sim-intro .muted{max-width:37ch;margin-bottom:0}
+.sim{min-width:0;background:var(--surface);border:1px solid #d9deeb;border-radius:18px;box-shadow:var(--shadow)}
+.sim-head,.sim-foot{display:flex;align-items:center;justify-content:space-between;gap:9px;padding:11px 14px}
+.sim-head{font-size:.89rem;font-weight:750}
+.live{font-size:.77rem;font-weight:700;color:var(--indigo-dark);white-space:nowrap;background:var(--indigo-soft);border-radius:999px;padding:3px 10px}
+.viewport{position:relative;aspect-ratio:1.62;margin-inline:10px;border-radius:11px;background:#d6e2ed;overflow:hidden}
+.map-position{position:absolute;z-index:1;inset:auto 10px 48px auto;display:grid;justify-items:end;gap:4px;pointer-events:none;color:#fff;font:700 .68rem var(--mono)}
+.map-position span:not(:empty){background:#202a45ec;padding:4px 6px;border-radius:4px}
+.map-credit{padding:0 14px 11px;font-size:.72rem;color:var(--sub)}
 .viewport canvas,.viewport-preview{display:block;width:100%;height:100%;position:absolute;inset:0}
 .viewport-preview{object-fit:cover}
 .viewport canvas[hidden]{display:none}
-.hud{position:absolute;inset:14px 15px auto;z-index:1;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
-.stat{background:#2b1416ed;border-left:2px solid var(--gold);padding:7px 11px;font-size:.72rem}
-.stat strong{display:block;font:700 1.2rem var(--mono);color:#ffe6b8}
-.viewport-note{position:absolute;inset:auto 15px 12px;z-index:1;margin:0;color:#fff3d8;font-size:.8rem;background:#2b1416ed;padding:6px 10px;width:fit-content;pointer-events:none}
-.sim-foot{border-top:1px solid #9c734a;flex-wrap:wrap}
+.hud{position:absolute;inset:12px 12px auto;z-index:1;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.stat{background:#202a45ed;color:#fff;border-radius:7px;padding:6px 10px;font-size:.72rem}
+.stat strong{display:block;font:700 1.15rem var(--mono);color:#eef2fc}
+.viewport-note{position:absolute;inset:auto 12px 12px;z-index:1;margin:0;color:#fff;font-size:.8rem;background:#202a45ed;border-radius:7px;padding:6px 10px;width:fit-content;pointer-events:none}
+.sim-foot{flex-wrap:wrap}
 .sim-foot>div{display:flex;flex-wrap:wrap;gap:5px}
-.sim button{background:#442326;color:#fff3d8;border:1px solid #8e6150;padding:6px 12px;min-height:38px}
-.sim button:hover{background:#623338}
+.sim button{display:inline-flex;align-items:center;justify-content:center;background:#f5f6fa;color:var(--ink);border:1px solid #d8dce8;border-radius:7px;padding:6px 10px;min-height:38px;font-size:.85rem;font-weight:650}
+.sim button:hover{background:var(--indigo-soft)}
 .sim button:disabled{opacity:.64;cursor:default}
-.sim .launch{background:var(--gold);color:var(--night);border-color:var(--gold)}
-.sim .launch:hover,.sim button[aria-pressed="true"]{background:#ffe1aa;color:var(--night)}
-.input-note{font-size:.78rem;color:#e8d2b0}
-.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 15px 12px}
-.controls button{font-size:.73rem;padding:4px;touch-action:none}
-kbd{font:700 .8rem var(--mono);border:1px solid #bba17c;border-radius:3px;padding:2px 5px;white-space:nowrap}
-.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:29px 0;border:1px solid #a47740;background:#f4e4c6;outline:1px solid #c8a874;outline-offset:4px}
-.metric{padding:19px clamp(10px,3vw,34px)}
-.metric+.metric{border-left:1px solid var(--line)}
-.metric strong{display:block;font:800 clamp(1.75rem,4vw,3.5rem)/1 var(--display);font-variant-numeric:lining-nums;color:var(--red)}
-.metric strong span{font:.8rem var(--thai);font-weight:800;color:var(--sub)}
-.metric p{font-size:.88rem;color:var(--sub);margin:8px 0 0}
-section.content{padding-block:56px;border-bottom:1px solid var(--line)}
-h2{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.28;margin-bottom:15px;color:var(--red)}
-h2::before{content:"";display:block;width:46px;height:36px;margin-bottom:9px;background:var(--flower-motif,none) left center / 36px no-repeat}
-h3{font-size:1.19rem;margin-bottom:7px;color:var(--red)}
-.muted,.card p{color:var(--sub)}
+.sim .launch{background:var(--indigo);color:white;border-color:var(--indigo)}
+.sim .launch:hover{background:var(--indigo-dark)}
+.sim button[aria-pressed="true"]{background:#dfe5f6;color:var(--indigo-dark);border-color:#abb8db}
+.input-note{font-size:.78rem;color:var(--sub)}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 14px 10px}
+.controls button{font-size:.75rem;padding:4px;touch-action:none}
+kbd{font:700 .8rem var(--mono);border:1px solid #d5d9e5;background:#f3f4f8;border-radius:5px;padding:2px 5px;white-space:nowrap}
+.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-block:24px 28px}
+.metric{background:var(--indigo-soft);border-radius:13px;padding:15px clamp(12px,2vw,22px)}
+.metric strong{display:block;font-size:clamp(1.45rem,3vw,2.3rem);line-height:1.2;font-variant-numeric:lining-nums;color:var(--indigo-dark)}
+.metric strong span{font-size:.82rem;font-weight:700}
+.metric p{font-size:.85rem;color:var(--sub);margin:6px 0 0}
+section.content{padding-block:clamp(40px,6vw,72px);border-bottom:1px solid var(--line)}
 .card p{margin-bottom:0}
-.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
-.card,.check{border:1px solid #c9a970;background:#fff7e6;padding:21px}
-.card{border-top:3px double #a47740}
-.rule-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:30px;margin-top:20px;align-items:start}
-details{border-top:1px solid var(--line)}
-details:last-of-type{border-bottom:1px solid var(--line)}
-summary{cursor:pointer;font-weight:800;padding:14px 0}
-summary::marker{color:var(--red)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
+.card,.check{border:1px solid var(--line);background:var(--surface);padding:clamp(17px,2.4vw,24px);border-radius:14px}
+.rule-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:start}
+details{border-block-start:1px solid var(--line)}
+details:last-of-type{border-block-end:1px solid var(--line)}
+summary{cursor:pointer;font-weight:700;padding:14px 0}
+summary::marker{color:var(--indigo)}
 details p,details ul{margin:0 0 16px;color:var(--sub)}
 details li+li{margin-top:5px}
-.check{background:#f0ddbb;box-shadow:inset 0 0 0 4px #f8ecd5}
 .check label{display:flex;align-items:baseline;gap:8px;margin-block:12px;cursor:pointer}
-.check input{accent-color:var(--red)}
-.check output{font-weight:800;color:var(--red)}
-.sources{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;list-style:none}
-.sources a{font-weight:700;color:var(--red)}
-footer{padding-bottom:20px;background:#291316;color:#f1dbb4;font-size:.85rem}
-footer::before{margin-bottom:16px}
-footer p{margin-bottom:0}
+.check input{accent-color:var(--indigo)}
+.check output{font-weight:700;color:var(--indigo-dark)}
+.sources{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;margin-bottom:0;list-style:none}
+.sources a{font-weight:650;color:var(--indigo-dark)}
+footer{background:var(--indigo-soft);color:var(--indigo-dark);font-size:.85rem}
+.footer-inner{min-height:74px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 20px;padding-block:14px}
+.footer-inner p{margin:0}
 @media(max-width:850px){
-  .hero-inner{grid-template-columns:1fr;gap:28px}
-  .rule-grid{grid-template-columns:1fr}
+  .hero-inner,.sim-layout,.rule-grid{grid-template-columns:1fr}
+  .hero-photo,.video-player{max-height:460px}
+  .sim-intro{padding-top:0}
   .viewport{max-height:480px}
 }
 @media(max-width:570px){
   .wrap{width:calc(100% - 36px)}
-  .bar{min-height:65px;flex-wrap:wrap;padding-block:10px}
-  .brand{font-size:1.14rem}
-  .brand span{width:27px;height:27px}
-  nav{font-size:.78rem}
-  .hero-inner{padding:30px 14px}
+  .bar{align-items:flex-start;flex-direction:column;gap:4px;padding-block:11px}
+  .brand span{width:32px;height:32px}
+  nav{font-size:.82rem;margin-inline:-5px}
+  nav a{padding:6px 5px}
+  .hero-visual{padding:0 9px 9px 0}
+  .hero-visual::before{inset:9px 0 0 9px;border-radius:16px}
+  .video-preview,.hero-photo,.video-player{border-radius:14px}
   .cards{grid-template-columns:1fr}
-  .metric p{font-size:.77rem}
-  .metric strong span{display:block;margin-top:5px}
-  .sim-foot,.controls{padding-inline:8px}
+  .band{gap:6px}
+  .metric{padding:11px 8px}
+  .metric p{font-size:.76rem}
+  .metric strong span{display:block;margin-top:4px}
+  .sim-foot,.controls{padding-inline:10px}
   .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
   .input-note{display:none}
-  section.content{padding-block:38px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -182,22 +151,39 @@ footer p{margin-bottom:0}
 <body id="top">
 <header><div class="wrap bar">
 <a class="brand" href="#top"><span aria-hidden="true"></span>คู่มือโดรนญี่ปุ่น</a>
-<nav aria-label="เมนูหลัก"><a href="#simulator">ฝึกบิน</a><a href="#controls">วิธีบังคับ</a><a href="#rules">กฎการบิน</a></nav>
+<nav aria-label="เมนูหลัก"><a href="#simulator">ฝึกบิน</a><a href="#video">ชมวิดีโอ</a><a href="#controls">วิธีบังคับ</a><a href="#rules">กฎการบิน</a></nav>
 </div></header>
 <main>
-<div class="hero">
+<section class="hero" aria-labelledby="hero-title">
 <div class="wrap hero-inner">
-  <span class="hero-ornament" aria-hidden="true"></span>
   <div>
     <p class="eyebrow">คู่มือสำหรับมือใหม่</p>
-    <h1>บินโดรนในญี่ปุ่น<span>เริ่มตรงนี้</span></h1>
-    <p class="lede">ฝึกบินเหนือแผนที่จริงของซากามิฮาระ สลับไปมุมคนขับเพื่อดูเส้นทางเดียวกันจากระดับถนน</p>
-    <div class="actions"><a class="cta" href="#simulator">ไปที่สนามฝึก <span aria-hidden="true">↗</span></a><a href="#rules">อ่านกฎการบิน</a></div>
+    <h1 id="hero-title">บินโดรน<span>ในญี่ปุ่น</span></h1>
+    <p class="lede">ทำความรู้จักกฎการบิน แล้วลองบังคับโดรนเหนือแผนที่จริงของซากามิฮาระในสนามฝึก 3 มิติ</p>
+    <div class="actions"><a class="cta" href="#simulator">เริ่มฝึกบิน <span aria-hidden="true">↓</span></a><a class="secondary-action" href="#video">ชมคลิปโดรน</a></div>
   </div>
-  <section class="sim" id="simulator" aria-label="สนามฝึกบินโดรน 3 มิติ" tabindex="-1">
+  <figure class="hero-visual" id="video">
+    <a class="video-preview" id="video-preview" href="https://youtu.be/t9CCeU7wPbM" aria-label="เล่นคลิปโดรนของ Punyanut">
+      <img class="hero-photo" src="./assets/drone-cover.webp" width="1280" height="720" alt="" fetchpriority="high">
+      <span class="play-icon" aria-hidden="true">▶</span>
+    </a>
+    <template id="video-embed">
+      <iframe class="video-player" src="https://www.youtube.com/embed/t9CCeU7wPbM?autoplay=1&amp;playsinline=1" width="640" height="360" title="คลิปโดรนของ Punyanut" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+    </template>
+    <figcaption><span>คลิปโดรนของ Punyanut</span><a class="video-link" href="https://youtu.be/t9CCeU7wPbM">เปิดใน YouTube <span aria-hidden="true">↗</span></a></figcaption>
+  </figure>
+</div>
+</section>
+<section class="sim-section" aria-labelledby="sim-title">
+<div class="wrap sim-layout">
+  <div class="sim-intro">
+    <h2 id="sim-title">สนามฝึกบิน 3 มิติ</h2>
+    <p class="muted">ลองขึ้นบินและเปลี่ยนมุมมอง สำรวจซากามิฮาระจากมุมสูงหรือสลับไปดูเส้นทางเดียวกันจากระดับถนน</p>
+  </div>
+  <div class="sim" id="simulator" role="group" aria-labelledby="sim-title" tabindex="-1">
     <div class="sim-head"><span>ซากามิฮาระ 3 มิติ</span><span class="live">6.47 × 4.97 กม.</span></div>
     <div class="viewport" id="viewport">
-      <img class="viewport-preview" src="./assets/sagamihara-preview.webp" alt="" fetchpriority="high">
+      <img class="viewport-preview" src="./assets/sagamihara-preview.webp" alt="">
       <div class="hud"><div class="stat">ความสูงเหนือพื้น <strong id="altitude">0.0 m</strong></div><div class="stat">ทิศหัวโดรน <strong id="heading">000°</strong></div></div>
       <div class="map-position"><span id="boundary" hidden>ขอบแผนที่</span><span id="coordinates"></span></div>
       <p class="viewport-note" id="flight-status" role="status">กำลังโหลดสนามฝึก…</p>
@@ -209,15 +195,10 @@ footer p{margin-bottom:0}
       <button type="button" data-key="ArrowUp" disabled>↑ เดินหน้า</button><button type="button" data-key="ArrowDown" disabled>↓ ถอยหลัง</button><button type="button" data-key="ArrowLeft" disabled>← เคลื่อนซ้าย</button><button type="button" data-key="ArrowRight" disabled>→ เคลื่อนขวา</button>
     </div>
     <div class="map-credit">ภาพถ่ายและระดับความสูงดัดแปลงจาก <a href="https://maps.gsi.go.jp/development/index.html">GSI Japan</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
-  </section>
+  </div>
 </div>
-</div>
+</section>
 <div class="wrap">
-<div class="band" aria-label="ตัวเลขสำคัญตามกฎการบินของญี่ปุ่น">
-  <div class="metric"><strong>100 <span>กรัม</span></strong><p>ตัวเครื่องรวมแบตเตอรี่ตั้งแต่น้ำหนักนี้ ต้องลงทะเบียนก่อนบินกลางแจ้ง</p></div>
-  <div class="metric"><strong>150 <span>เมตร</span></strong><p>ตั้งแต่ระดับนี้เหนือพื้นดินหรือผิวน้ำ โดยหลักต้องขออนุญาต</p></div>
-  <div class="metric"><strong>30 <span>เมตร</span></strong><p>ระยะตรงขั้นต่ำจากบุคคลภายนอกและทรัพย์สินของผู้อื่นตามกฎปกติ</p></div>
-</div>
 <section class="content" id="controls">
   <h2>บังคับโดรนทีละท่า</h2>
   <p class="muted">สนามฝึกใช้แนวการควบคุมแบบ Mode 2 ซึ่งพบได้ทั่วไป เช็กโหมดและวิธีขึ้นลงจากคู่มือรุ่นของคุณก่อนบินจริง</p>
@@ -230,6 +211,11 @@ footer p{margin-bottom:0}
 <section class="content" id="rules">
   <h2>เช็กกฎก่อนบินจริง</h2>
   <p class="muted">กฎหลักสำหรับโดรนตั้งแต่ 100 กรัมที่บินกลางแจ้งในญี่ปุ่น อ้างอิงจากกระทรวงที่ดิน โครงสร้างพื้นฐาน การขนส่ง และการท่องเที่ยวของญี่ปุ่น (MLIT)</p>
+  <div class="band" aria-label="ตัวเลขสำคัญตามกฎการบินของญี่ปุ่น">
+    <div class="metric"><strong>100 <span>กรัม</span></strong><p>ตัวเครื่องรวมแบตเตอรี่ตั้งแต่น้ำหนักนี้ ต้องลงทะเบียนก่อนบินกลางแจ้ง</p></div>
+    <div class="metric"><strong>150 <span>เมตร</span></strong><p>ตั้งแต่ระดับนี้เหนือพื้นดินหรือผิวน้ำ โดยหลักต้องขออนุญาต</p></div>
+    <div class="metric"><strong>30 <span>เมตร</span></strong><p>ระยะตรงขั้นต่ำจากบุคคลภายนอกและทรัพย์สินของผู้อื่นตามกฎปกติ</p></div>
+  </div>
   <div class="rule-grid">
     <div>
       <details open><summary>ต้องจดทะเบียนเครื่องไหม?</summary><p>ถ้าตัวเครื่องรวมแบตเตอรี่หนักตั้งแต่ 100 กรัม ให้จดทะเบียนก่อนบินกลางแจ้ง แสดงเลขทะเบียนบนเครื่อง และใช้ Remote ID เพื่อส่งข้อมูลระบุตัวเครื่องตามเกณฑ์ของ MLIT ซึ่งมีข้อยกเว้นบางกรณี เครื่องต่ำกว่า 100 กรัมจัดเป็นอากาศยานจำลองและยังอาจถูกจำกัดบริเวณสนามบิน เขตฉุกเฉิน หรือที่ระดับความสูงตามเกณฑ์</p></details>
@@ -261,8 +247,18 @@ footer p{margin-bottom:0}
 </section>
 </div>
 </main>
-<footer><p class="wrap">คู่มือบินโดรนในญี่ปุ่นสำหรับมือใหม่</p></footer>
+<footer><div class="wrap footer-inner"><p>คู่มือบินโดรนในญี่ปุ่นสำหรับมือใหม่</p><a href="#top">กลับด้านบน <span aria-hidden="true">↑</span></a></div></footer>
 <script>
+const videoPreview = document.querySelector('#video-preview');
+const videoEmbed = document.querySelector('#video-embed');
+videoPreview.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  const player = videoEmbed.content.firstElementChild.cloneNode(true);
+  videoPreview.replaceWith(player);
+  player.focus({preventScroll:true});
+});
+
 // Draw the decorative motifs at double resolution so they stay sharp on high-density displays.
 function ornament(width, height, draw) {
   const canvas = document.createElement('canvas');
@@ -280,8 +276,8 @@ function prachamYam(pen, x, y, size) {
   pen.translate(x, y);
   pen.scale(size / 48, size / 48);
   pen.lineWidth = 1.15;
-  pen.strokeStyle = '#f2ce87';
-  pen.fillStyle = '#bd8544';
+  pen.strokeStyle = '#6576a1';
+  pen.fillStyle = '#6576a1';
   for (let petal = 0; petal < 4; petal++) {
     pen.beginPath();
     pen.moveTo(0, -22);
@@ -290,7 +286,6 @@ function prachamYam(pen, x, y, size) {
     pen.quadraticCurveTo(-3, -6, -6, -7);
     pen.bezierCurveTo(-14, -12, -4, -15, 0, -22);
     pen.closePath();
-    pen.fill();
     pen.stroke();
     pen.beginPath();
     pen.moveTo(0, -16);
@@ -304,64 +299,12 @@ function prachamYam(pen, x, y, size) {
   pen.lineTo(0, 4);
   pen.lineTo(-4, 0);
   pen.closePath();
-  pen.fillStyle = '#fae0aa';
   pen.fill();
   pen.restore();
 }
 
-function drawKranokCorner(pen) {
-  const goldLeaf = pen.createLinearGradient(8, 6, 105, 101);
-  goldLeaf.addColorStop(0, '#e2b266');
-  goldLeaf.addColorStop(.45, '#f8d996');
-  goldLeaf.addColorStop(1, '#ae743c');
-  pen.fillStyle = goldLeaf;
-  pen.strokeStyle = '#efc47c';
-  pen.lineWidth = 1;
-  pen.beginPath();
-  pen.moveTo(14, 113);
-  pen.bezierCurveTo(5, 84, 7, 54, 27, 34);
-  pen.bezierCurveTo(46, 15, 83, 20, 105, 5);
-  pen.bezierCurveTo(94, 25, 76, 29, 58, 35);
-  pen.bezierCurveTo(36, 42, 34, 54, 39, 64);
-  pen.bezierCurveTo(42, 72, 50, 68, 51, 62);
-  pen.bezierCurveTo(61, 75, 47, 88, 34, 81);
-  pen.bezierCurveTo(23, 75, 21, 65, 23, 56);
-  pen.bezierCurveTo(12, 71, 11, 91, 14, 113);
-  pen.fill();
-  pen.beginPath();
-  pen.moveTo(29, 54);
-  pen.bezierCurveTo(48, 45, 72, 48, 89, 33);
-  pen.bezierCurveTo(89, 43, 82, 47, 75, 50);
-  pen.quadraticCurveTo(84, 49, 92, 47);
-  pen.bezierCurveTo(79, 63, 57, 58, 48, 63);
-  pen.bezierCurveTo(42, 68, 35, 64, 29, 54);
-  pen.fill();
-  pen.beginPath();
-  pen.moveTo(2, 98);
-  pen.quadraticCurveTo(2, 47, 20, 28);
-  pen.bezierCurveTo(44, 4, 95, 15, 122, 2);
-  pen.moveTo(5, 68);
-  pen.quadraticCurveTo(10, 29, 36, 20);
-  pen.quadraticCurveTo(58, 12, 76, 10);
-  pen.stroke();
-  prachamYam(pen, 13, 13, 23);
-}
-
-const theme = document.documentElement.style;
-theme.setProperty('--flower-motif', ornament(48, 48, pen => prachamYam(pen, 24, 24, 48)));
-theme.setProperty('--border-motif', ornament(56, 26, pen => {
-  prachamYam(pen, 28, 13, 26);
-  pen.strokeStyle = '#d8a65d';
-  pen.beginPath();
-  pen.moveTo(0, 13);
-  pen.quadraticCurveTo(9, 5, 18, 13);
-  pen.quadraticCurveTo(9, 21, 0, 13);
-  pen.moveTo(56, 13);
-  pen.quadraticCurveTo(47, 5, 38, 13);
-  pen.quadraticCurveTo(47, 21, 56, 13);
-  pen.stroke();
-}));
-theme.setProperty('--corner-motif', ornament(140, 120, drawKranokCorner));
+document.documentElement.style.setProperty('--flower-motif',
+  ornament(48, 48, pen => prachamYam(pen, 24, 24, 48)));
 
 const checklist = [...document.querySelectorAll('.check input')];
 function updateChecklist() {
