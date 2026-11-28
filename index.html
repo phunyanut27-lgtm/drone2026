@@ -1,0 +1,1001 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>คู่มือบินโดรนในญี่ปุ่นสำหรับมือใหม่</title>
+<meta name="description" content="เรียนรู้กฎการบินโดรนในญี่ปุ่นและฝึกบังคับโดรนด้วยเครื่องจำลอง Three.js">
+<style>
+:root{
+  --paper:#f9efd9;
+  --ink:#361d17;
+  --sub:#644539;
+  --line:#d2b888;
+  --red:#741e24;
+  --gold:#ebc782;
+  --night:#2b1416;
+  --mono:"Courier New",monospace;
+  --thai:"Sarabun","Noto Sans Thai","Leelawadee UI",Tahoma,system-ui,sans-serif;
+  --display:"Noto Serif Thai","Browallia New","Leelawadee UI",Tahoma,serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:24px}
+body{margin:0;background:linear-gradient(110deg,#fcf5e6,var(--paper) 68%,#f5e6ca);color:var(--ink);font-family:var(--thai);line-height:1.75}
+a{color:inherit;text-underline-offset:.22em}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid #a87128;outline-offset:4px}
+.wrap{width:min(1190px,calc(100% - 64px));margin-inline:auto}
+header{background:#291316;color:#fff0d4;border-top:3px solid #a77539}
+header::after,footer::before{
+  content:"";
+  display:block;
+  height:26px;
+  background:var(--border-motif,none) center / 42px 22px repeat-x #50171d;
+  border-block:1px solid #b78849;
+}
+.bar{min-height:70px;display:flex;align-items:center;justify-content:space-between;gap:14px}
+.brand{display:flex;align-items:center;gap:9px;font-family:var(--display);font-size:1.45rem;font-weight:800;text-decoration:none}
+.brand span{display:block;width:36px;height:36px;background:var(--flower-motif,none) center / contain no-repeat}
+nav{display:flex;flex-wrap:wrap;gap:clamp(12px,3vw,38px);font-size:.88rem;font-weight:700}
+nav a{text-decoration:none}
+nav a:hover{color:var(--gold);text-decoration:underline}
+.hero{
+  display:flow-root;
+  color:#fff0d4;
+  background:radial-gradient(ellipse at 24% 34%,#792129 0%,#591823 42%,#381318 100%);
+  border-bottom:3px double #b78849;
+}
+.hero-inner{
+  position:relative;
+  isolation:isolate;
+  display:grid;
+  grid-template-columns:minmax(0,.76fr) minmax(0,1.24fr);
+  gap:clamp(28px,5vw,76px);
+  align-items:center;
+  justify-items:stretch;
+  margin-block:20px;
+  padding:clamp(30px,5.5vw,74px) clamp(19px,4vw,60px);
+  border:1px solid #ba8b4d;
+  outline:1px solid #ba8b4d70;
+  outline-offset:5px;
+}
+.hero-inner::before,.hero-inner::after{
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:var(--corner-motif,none) top left / clamp(84px,16vw,220px) auto no-repeat;
+  pointer-events:none;
+  opacity:.72;
+}
+.hero-inner::after{transform:scaleX(-1)}
+.hero-ornament{
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  background:var(--corner-motif,none) top left / clamp(84px,16vw,220px) auto no-repeat;
+  transform:scale(-1);
+  opacity:.72;
+  pointer-events:none;
+}
+.hero-ornament::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:inherit;
+  transform:scale(-1,1);
+}
+.eyebrow{display:flex;align-items:center;gap:9px;margin:0 0 12px;color:var(--gold);font-size:.9rem;font-weight:800}
+.eyebrow::before{content:"";width:24px;height:24px;background:var(--flower-motif,none) center / contain no-repeat}
+h1,h2,h3,p{margin-top:0}
+h1,h2,h3{font-family:var(--display)}
+h1{font-size:clamp(2.45rem,5.05vw,4.65rem);line-height:1.18;margin-bottom:20px}
+h1 span{display:block;color:var(--gold);margin-top:.1em}
+.lede{color:#f7e1c5;max-width:42ch;margin-bottom:27px}
+.actions{display:flex;flex-wrap:wrap;align-items:center;gap:13px 22px}
+.actions>a:not(.cta):hover{color:var(--gold)}
+.cta,.sim button{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:750}
+.cta{color:#371915;background:linear-gradient(#f4d69a,#d9ac5f);border:1px solid #f1d49a;outline:1px solid #bd8a45;outline-offset:3px;padding:10px 17px}
+.cta:hover{background:#f6dfa9}
+.cta:focus-visible{outline:3px solid #fff1cc}
+.sim{min-width:0;background:var(--night);color:#fff3d8;border:1px solid #dfb46e;outline:1px solid #b788497f;outline-offset:4px;box-shadow:0 14px 26px #250b10a0}
+.sim-head,.sim-foot{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 15px}
+.sim-head{border-bottom:1px solid #9c734a;font-size:.85rem;font-weight:800;background:#3d1b1c}
+.live{font-size:.77rem;font-weight:800;color:#f0cc8c;white-space:nowrap}
+.live::before{content:"";display:inline-block;width:7px;height:7px;background:var(--gold);transform:rotate(45deg);margin-right:8px}
+.viewport{position:relative;aspect-ratio:1.62;background:linear-gradient(#372024,#714638);overflow:hidden}
+.map-position{position:absolute;z-index:1;inset:auto 10px 48px auto;display:grid;justify-items:end;gap:4px;pointer-events:none;color:#fff2d9;font:700 .68rem var(--mono)}
+.map-position span:not(:empty){background:#2b1416e0;padding:4px 6px}
+.map-credit{padding:2px 12px 9px;font-size:.71rem;color:#ebd8b9}
+.viewport canvas,.viewport-preview{display:block;width:100%;height:100%;position:absolute;inset:0}
+.viewport-preview{object-fit:cover}
+.viewport canvas[hidden]{display:none}
+.hud{position:absolute;inset:14px 15px auto;z-index:1;display:flex;justify-content:space-between;gap:8px;pointer-events:none}
+.stat{background:#2b1416ed;border-left:2px solid var(--gold);padding:7px 11px;font-size:.72rem}
+.stat strong{display:block;font:700 1.2rem var(--mono);color:#ffe6b8}
+.viewport-note{position:absolute;inset:auto 15px 12px;z-index:1;margin:0;color:#fff3d8;font-size:.8rem;background:#2b1416ed;padding:6px 10px;width:fit-content;pointer-events:none}
+.sim-foot{border-top:1px solid #9c734a;flex-wrap:wrap}
+.sim-foot>div{display:flex;flex-wrap:wrap;gap:5px}
+.sim button{background:#442326;color:#fff3d8;border:1px solid #8e6150;padding:6px 12px;min-height:38px}
+.sim button:hover{background:#623338}
+.sim button:disabled{opacity:.64;cursor:default}
+.sim .launch{background:var(--gold);color:var(--night);border-color:var(--gold)}
+.sim .launch:hover,.sim button[aria-pressed="true"]{background:#ffe1aa;color:var(--night)}
+.input-note{font-size:.78rem;color:#e8d2b0}
+.controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;padding:0 15px 12px}
+.controls button{font-size:.73rem;padding:4px;touch-action:none}
+kbd{font:700 .8rem var(--mono);border:1px solid #bba17c;border-radius:3px;padding:2px 5px;white-space:nowrap}
+.band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-block:29px 0;border:1px solid #a47740;background:#f4e4c6;outline:1px solid #c8a874;outline-offset:4px}
+.metric{padding:19px clamp(10px,3vw,34px)}
+.metric+.metric{border-left:1px solid var(--line)}
+.metric strong{display:block;font:800 clamp(1.75rem,4vw,3.5rem)/1 var(--display);font-variant-numeric:lining-nums;color:var(--red)}
+.metric strong span{font:.8rem var(--thai);font-weight:800;color:var(--sub)}
+.metric p{font-size:.88rem;color:var(--sub);margin:8px 0 0}
+section.content{padding-block:56px;border-bottom:1px solid var(--line)}
+h2{font-size:clamp(1.95rem,4vw,3.2rem);line-height:1.28;margin-bottom:15px;color:var(--red)}
+h2::before{content:"";display:block;width:46px;height:36px;margin-bottom:9px;background:var(--flower-motif,none) left center / 36px no-repeat}
+h3{font-size:1.19rem;margin-bottom:7px;color:var(--red)}
+.muted,.card p{color:var(--sub)}
+.card p{margin-bottom:0}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:26px}
+.card,.check{border:1px solid #c9a970;background:#fff7e6;padding:21px}
+.card{border-top:3px double #a47740}
+.rule-grid{display:grid;grid-template-columns:1.8fr 1fr;gap:30px;margin-top:20px;align-items:start}
+details{border-top:1px solid var(--line)}
+details:last-of-type{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:800;padding:14px 0}
+summary::marker{color:var(--red)}
+details p,details ul{margin:0 0 16px;color:var(--sub)}
+details li+li{margin-top:5px}
+.check{background:#f0ddbb;box-shadow:inset 0 0 0 4px #f8ecd5}
+.check label{display:flex;align-items:baseline;gap:8px;margin-block:12px;cursor:pointer}
+.check input{accent-color:var(--red)}
+.check output{font-weight:800;color:var(--red)}
+.sources{display:flex;flex-wrap:wrap;gap:8px 24px;padding:0;list-style:none}
+.sources a{font-weight:700;color:var(--red)}
+footer{padding-bottom:20px;background:#291316;color:#f1dbb4;font-size:.85rem}
+footer::before{margin-bottom:16px}
+footer p{margin-bottom:0}
+@media(max-width:850px){
+  .hero-inner{grid-template-columns:1fr;gap:28px}
+  .rule-grid{grid-template-columns:1fr}
+  .viewport{max-height:480px}
+}
+@media(max-width:570px){
+  .wrap{width:calc(100% - 36px)}
+  .bar{min-height:65px;flex-wrap:wrap;padding-block:10px}
+  .brand{font-size:1.14rem}
+  .brand span{width:27px;height:27px}
+  nav{font-size:.78rem}
+  .hero-inner{padding:30px 14px}
+  .cards{grid-template-columns:1fr}
+  .metric p{font-size:.77rem}
+  .metric strong span{display:block;margin-top:5px}
+  .sim-foot,.controls{padding-inline:8px}
+  .controls{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .input-note{display:none}
+  section.content{padding-block:38px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body id="top">
+<header><div class="wrap bar">
+<a class="brand" href="#top"><span aria-hidden="true"></span>คู่มือโดรนญี่ปุ่น</a>
+<nav aria-label="เมนูหลัก"><a href="#simulator">ฝึกบิน</a><a href="#controls">วิธีบังคับ</a><a href="#rules">กฎการบิน</a></nav>
+</div></header>
+<main>
+<div class="hero">
+<div class="wrap hero-inner">
+  <span class="hero-ornament" aria-hidden="true"></span>
+  <div>
+    <p class="eyebrow">คู่มือสำหรับมือใหม่</p>
+    <h1>บินโดรนในญี่ปุ่น<span>เริ่มตรงนี้</span></h1>
+    <p class="lede">ฝึกบินเหนือแผนที่จริงของซากามิฮาระ สลับไปมุมคนขับเพื่อดูเส้นทางเดียวกันจากระดับถนน</p>
+    <div class="actions"><a class="cta" href="#simulator">ไปที่สนามฝึก <span aria-hidden="true">↗</span></a><a href="#rules">อ่านกฎการบิน</a></div>
+  </div>
+  <section class="sim" id="simulator" aria-label="สนามฝึกบินโดรน 3 มิติ" tabindex="-1">
+    <div class="sim-head"><span>ซากามิฮาระ 3 มิติ</span><span class="live">6.47 × 4.97 กม.</span></div>
+    <div class="viewport" id="viewport">
+      <img class="viewport-preview" src="./assets/sagamihara-preview.webp" alt="" fetchpriority="high">
+      <div class="hud"><div class="stat">ความสูงเหนือพื้น <strong id="altitude">0.0 m</strong></div><div class="stat">ทิศหัวโดรน <strong id="heading">000°</strong></div></div>
+      <div class="map-position"><span id="boundary" hidden>ขอบแผนที่</span><span id="coordinates"></span></div>
+      <p class="viewport-note" id="flight-status" role="status">กำลังโหลดสนามฝึก…</p>
+      <noscript><p class="viewport-note">เปิด JavaScript เพื่อใช้สนามฝึก</p></noscript>
+    </div>
+    <div class="sim-foot"><span class="input-note">ใช้คีย์บอร์ดหรือกดปุ่มค้าง</span><div><button type="button" class="launch" id="launch" disabled>ขึ้นบิน</button> <button type="button" id="reset" disabled>เริ่มใหม่</button> <button type="button" id="scenic-view" aria-pressed="true" disabled>ชมวิว</button> <button type="button" id="view" aria-pressed="false" disabled>มุมแผนที่</button> <button type="button" id="driver-view" aria-pressed="false" disabled>มุมคนขับ</button> <button type="button" id="boost" aria-pressed="false" title="เร่งความเร็วในการเดินทาง" disabled>เร่งความเร็ว</button></div></div>
+    <div class="controls" id="flight-controls" aria-label="ปุ่มบังคับโดรน">
+      <button type="button" data-key="KeyW" disabled>↑ สูงขึ้น · W</button><button type="button" data-key="KeyS" disabled>↓ ลดระดับ · S</button><button type="button" data-key="KeyA" disabled>↶ หมุนซ้าย · A</button><button type="button" data-key="KeyD" disabled>↷ หมุนขวา · D</button>
+      <button type="button" data-key="ArrowUp" disabled>↑ เดินหน้า</button><button type="button" data-key="ArrowDown" disabled>↓ ถอยหลัง</button><button type="button" data-key="ArrowLeft" disabled>← เคลื่อนซ้าย</button><button type="button" data-key="ArrowRight" disabled>→ เคลื่อนขวา</button>
+    </div>
+    <div class="map-credit">ภาพถ่ายและระดับความสูงดัดแปลงจาก <a href="https://maps.gsi.go.jp/development/index.html">GSI Japan</a> · <a href="https://www.openstreetmap.org/copyright">© OpenStreetMap contributors</a></div>
+  </section>
+</div>
+</div>
+<div class="wrap">
+<div class="band" aria-label="ตัวเลขสำคัญตามกฎการบินของญี่ปุ่น">
+  <div class="metric"><strong>100 <span>กรัม</span></strong><p>ตัวเครื่องรวมแบตเตอรี่ตั้งแต่น้ำหนักนี้ ต้องลงทะเบียนก่อนบินกลางแจ้ง</p></div>
+  <div class="metric"><strong>150 <span>เมตร</span></strong><p>ตั้งแต่ระดับนี้เหนือพื้นดินหรือผิวน้ำ โดยหลักต้องขออนุญาต</p></div>
+  <div class="metric"><strong>30 <span>เมตร</span></strong><p>ระยะตรงขั้นต่ำจากบุคคลภายนอกและทรัพย์สินของผู้อื่นตามกฎปกติ</p></div>
+</div>
+<section class="content" id="controls">
+  <h2>บังคับโดรนทีละท่า</h2>
+  <p class="muted">สนามฝึกใช้แนวการควบคุมแบบ Mode 2 ซึ่งพบได้ทั่วไป เช็กโหมดและวิธีขึ้นลงจากคู่มือรุ่นของคุณก่อนบินจริง</p>
+  <div class="cards">
+    <article class="card"><h3>ขึ้นบินและค้างระดับ</h3><p>กดขึ้นบินในสนามฝึก แล้วลอง <kbd>W</kbd> เพื่อเพิ่มความสูงและ <kbd>S</kbd> เพื่อลดระดับ เหมือนดันคันซ้ายขึ้นหรือลง</p></article>
+    <article class="card"><h3>หมุนหัวและเคลื่อนตัว</h3><p><kbd>A</kbd> และ <kbd>D</kbd> หมุนหัวโดรนเหมือนโยกคันซ้ายไปด้านข้าง ส่วนปุ่มลูกศรเลียนแบบคันขวาและเคลื่อนตามทิศที่หัวโดรนหัน โดยไฟสีเขียวอ่อนอยู่ด้านหน้า</p></article>
+    <article class="card"><h3>กลับมาและลงจอด</h3><p>เริ่มฝึกโดยหันหัวโดรนออกจากตัว เคลื่อนระยะสั้นแล้วฝึกถอยกลับ เมื่ออยู่เหนือจุดโล่ง ให้ลดระดับช้า ๆ หรือลองปุ่มลงจอดในสนามฝึก</p></article>
+  </div>
+</section>
+<section class="content" id="rules">
+  <h2>เช็กกฎก่อนบินจริง</h2>
+  <p class="muted">กฎหลักสำหรับโดรนตั้งแต่ 100 กรัมที่บินกลางแจ้งในญี่ปุ่น อ้างอิงจากกระทรวงที่ดิน โครงสร้างพื้นฐาน การขนส่ง และการท่องเที่ยวของญี่ปุ่น (MLIT)</p>
+  <div class="rule-grid">
+    <div>
+      <details open><summary>ต้องจดทะเบียนเครื่องไหม?</summary><p>ถ้าตัวเครื่องรวมแบตเตอรี่หนักตั้งแต่ 100 กรัม ให้จดทะเบียนก่อนบินกลางแจ้ง แสดงเลขทะเบียนบนเครื่อง และใช้ Remote ID เพื่อส่งข้อมูลระบุตัวเครื่องตามเกณฑ์ของ MLIT ซึ่งมีข้อยกเว้นบางกรณี เครื่องต่ำกว่า 100 กรัมจัดเป็นอากาศยานจำลองและยังอาจถูกจำกัดบริเวณสนามบิน เขตฉุกเฉิน หรือที่ระดับความสูงตามเกณฑ์</p></details>
+      <details><summary>พื้นที่ไหนต้องตรวจเป็นพิเศษ?</summary><ul><li>บริเวณรอบสนามบิน พื้นที่ตั้งแต่ 150 เมตรเหนือพื้นดินหรือผิวน้ำ และเหนือเขตประชากรหนาแน่น (DID) โดยหลักต้องขออนุญาตล่วงหน้า</li><li>เขตปฏิบัติการฉุกเฉินโดยหลักห้ามบิน แม้มีใบอนุญาตบินสำหรับพื้นที่นั้นอยู่แล้ว ให้ตรวจประกาศทางการทุกครั้งก่อนขึ้นบิน</li><li>เช็กข้อจำกัดรอบสถานที่สำคัญ กฎท้องถิ่น และเงื่อนไขของผู้ดูแลพื้นที่ด้วย</li></ul></details>
+      <details><summary>วิธีบินแบบไหนต้องขออนุมัติ?</summary><p>ตามกฎปกติ ให้บินระหว่างพระอาทิตย์ขึ้นกับพระอาทิตย์ตก มองเห็นโดรนและบริเวณรอบ ๆ โดยตรงตลอดเวลา และเว้นระยะอย่างน้อย 30 เมตรจากบุคคลภายนอกและทรัพย์สินของผู้อื่น การบินกลางคืน บินพ้นสายตา เข้าใกล้กว่าระยะที่กำหนด บินเหนือสถานที่จัดงานชุมนุม ขนวัตถุอันตราย หรือปล่อยสิ่งของ โดยหลักต้องขออนุมัติล่วงหน้า MLIT ระบุข้อยกเว้นตามประเภทและเงื่อนไขการบิน</p></details>
+      <details><summary>ต้องทำอะไรในวันบิน?</summary><p>ตรวจสภาพเครื่องและบริเวณโดยรอบก่อนขึ้นบิน งดบินเมื่ออยู่ใต้อิทธิพลของแอลกอฮอล์หรือยา หลีกเลี่ยงการชนกับอากาศยานอื่น และงดการบินเสี่ยงอันตราย สำหรับการบินที่เข้าข่ายเที่ยวบินเฉพาะ (特定飛行) ให้แจ้งแผนก่อนบินและจัดทำสมุดบันทึกเที่ยวบินตามเกณฑ์ หากเกิดอุบัติเหตุหรือเหตุการณ์ร้ายแรงตามนิยาม ให้รายงานผ่าน DIPS 2.0</p></details>
+    </div>
+    <aside class="check" aria-labelledby="check-title">
+      <h3 id="check-title">เช็กลิสต์ก่อนขึ้นบิน</h3>
+      <label><input type="checkbox"> ตรวจแผนที่และประกาศเขตฉุกเฉิน</label>
+      <label><input type="checkbox"> ตรวจทะเบียนและเอกสารที่เกี่ยวข้อง</label>
+      <label><input type="checkbox"> ตรวจใบพัด แบตเตอรี่ และรีโมต</label>
+      <label><input type="checkbox"> ตรวจลม คนรอบข้าง และจุดลงจอด</label>
+      <output id="check-count" aria-live="polite">ตรวจแล้ว 0 / 4 ข้อ</output>
+    </aside>
+  </div>
+</section>
+<section class="content" aria-labelledby="source-title">
+  <h2 id="source-title">แหล่งข้อมูลทางการ</h2>
+  <p class="muted">ตรวจข้อมูลล่าสุดและเงื่อนไขเฉพาะพื้นที่จาก MLIT และ DIPS ก่อนบินจริง</p>
+  <ul class="sources">
+    <li><a href="https://www.mlit.go.jp/en/koku/uas.html">กฎการบินของ MLIT (อังกฤษ) ↗</a></li>
+    <li><a href="https://www.mlit.go.jp/koku/koku_tk10_000003.html">ประกาศเขตฉุกเฉินและข้อมูลล่าสุด (ญี่ปุ่น) ↗</a></li>
+    <li><a href="https://www.mlit.go.jp/koku/drone/en/index.html">การจดทะเบียนและ Remote ID ↗</a></li>
+    <li><a href="https://www.mlit.go.jp/koku/permitapproval/en/index.html">การขออนุญาตและข้อยกเว้น ↗</a></li>
+    <li><a href="https://www.mlit.go.jp/koku/operation.html">การแจ้งแผนและสมุดบันทึกการบิน ↗</a></li>
+    <li><a href="https://www.ossportal.dips.mlit.go.jp/portal/top/?lang=en">ระบบ DIPS 2.0 ↗</a></li>
+  </ul>
+</section>
+</div>
+</main>
+<footer><p class="wrap">คู่มือบินโดรนในญี่ปุ่นสำหรับมือใหม่</p></footer>
+<script>
+// Draw the decorative motifs at double resolution so they stay sharp on high-density displays.
+function ornament(width, height, draw) {
+  const canvas = document.createElement('canvas');
+  canvas.width = width * 2;
+  canvas.height = height * 2;
+  const pen = canvas.getContext('2d');
+  if (!pen) return 'none';
+  pen.scale(2, 2);
+  draw(pen);
+  return 'url("' + canvas.toDataURL() + '")';
+}
+
+function prachamYam(pen, x, y, size) {
+  pen.save();
+  pen.translate(x, y);
+  pen.scale(size / 48, size / 48);
+  pen.lineWidth = 1.15;
+  pen.strokeStyle = '#f2ce87';
+  pen.fillStyle = '#bd8544';
+  for (let petal = 0; petal < 4; petal++) {
+    pen.beginPath();
+    pen.moveTo(0, -22);
+    pen.bezierCurveTo(4, -15, 14, -12, 6, -7);
+    pen.quadraticCurveTo(3, -6, 0, -3);
+    pen.quadraticCurveTo(-3, -6, -6, -7);
+    pen.bezierCurveTo(-14, -12, -4, -15, 0, -22);
+    pen.closePath();
+    pen.fill();
+    pen.stroke();
+    pen.beginPath();
+    pen.moveTo(0, -16);
+    pen.quadraticCurveTo(5, -11, 0, -7);
+    pen.stroke();
+    pen.rotate(Math.PI / 2);
+  }
+  pen.beginPath();
+  pen.moveTo(0, -4);
+  pen.lineTo(4, 0);
+  pen.lineTo(0, 4);
+  pen.lineTo(-4, 0);
+  pen.closePath();
+  pen.fillStyle = '#fae0aa';
+  pen.fill();
+  pen.restore();
+}
+
+function drawKranokCorner(pen) {
+  const goldLeaf = pen.createLinearGradient(8, 6, 105, 101);
+  goldLeaf.addColorStop(0, '#e2b266');
+  goldLeaf.addColorStop(.45, '#f8d996');
+  goldLeaf.addColorStop(1, '#ae743c');
+  pen.fillStyle = goldLeaf;
+  pen.strokeStyle = '#efc47c';
+  pen.lineWidth = 1;
+  pen.beginPath();
+  pen.moveTo(14, 113);
+  pen.bezierCurveTo(5, 84, 7, 54, 27, 34);
+  pen.bezierCurveTo(46, 15, 83, 20, 105, 5);
+  pen.bezierCurveTo(94, 25, 76, 29, 58, 35);
+  pen.bezierCurveTo(36, 42, 34, 54, 39, 64);
+  pen.bezierCurveTo(42, 72, 50, 68, 51, 62);
+  pen.bezierCurveTo(61, 75, 47, 88, 34, 81);
+  pen.bezierCurveTo(23, 75, 21, 65, 23, 56);
+  pen.bezierCurveTo(12, 71, 11, 91, 14, 113);
+  pen.fill();
+  pen.beginPath();
+  pen.moveTo(29, 54);
+  pen.bezierCurveTo(48, 45, 72, 48, 89, 33);
+  pen.bezierCurveTo(89, 43, 82, 47, 75, 50);
+  pen.quadraticCurveTo(84, 49, 92, 47);
+  pen.bezierCurveTo(79, 63, 57, 58, 48, 63);
+  pen.bezierCurveTo(42, 68, 35, 64, 29, 54);
+  pen.fill();
+  pen.beginPath();
+  pen.moveTo(2, 98);
+  pen.quadraticCurveTo(2, 47, 20, 28);
+  pen.bezierCurveTo(44, 4, 95, 15, 122, 2);
+  pen.moveTo(5, 68);
+  pen.quadraticCurveTo(10, 29, 36, 20);
+  pen.quadraticCurveTo(58, 12, 76, 10);
+  pen.stroke();
+  prachamYam(pen, 13, 13, 23);
+}
+
+const theme = document.documentElement.style;
+theme.setProperty('--flower-motif', ornament(48, 48, pen => prachamYam(pen, 24, 24, 48)));
+theme.setProperty('--border-motif', ornament(56, 26, pen => {
+  prachamYam(pen, 28, 13, 26);
+  pen.strokeStyle = '#d8a65d';
+  pen.beginPath();
+  pen.moveTo(0, 13);
+  pen.quadraticCurveTo(9, 5, 18, 13);
+  pen.quadraticCurveTo(9, 21, 0, 13);
+  pen.moveTo(56, 13);
+  pen.quadraticCurveTo(47, 5, 38, 13);
+  pen.quadraticCurveTo(47, 21, 56, 13);
+  pen.stroke();
+}));
+theme.setProperty('--corner-motif', ornament(140, 120, drawKranokCorner));
+
+const checklist = [...document.querySelectorAll('.check input')];
+function updateChecklist() {
+  const checked = checklist.filter(item => item.checked).length;
+  document.querySelector('#check-count').textContent = `ตรวจแล้ว ${checked} / ${checklist.length} ข้อ`;
+}
+checklist.forEach(item => item.addEventListener('change', updateChecklist));
+window.addEventListener('pageshow', updateChecklist);
+</script>
+<script src="./assets/sagamihara-terrain.js"></script>
+<script src="./assets/sagamihara-osm.js"></script>
+<script src="./assets/sagamihara-panorama.js"></script>
+<script src="./assets/three-r179.min.js"></script>
+<script>
+const status = document.querySelector('#flight-status');
+if (!window.THREE || !window.sagamiharaTerrain || !window.sagamiharaOSM) {
+  status.textContent = 'โหลดไฟล์ไม่ครบ โปรดเก็บโฟลเดอร์ assets ไว้ข้าง index.html';
+} else {
+  startSimulator(window.THREE).catch(error => {
+    status.textContent = 'เปิดสนามฝึก 3 มิติไม่ได้ โปรดตรวจว่าเบราว์เซอร์รองรับ WebGL 2';
+    console.error('Sagamihara simulator startup failed', error);
+  });
+}
+
+async function createSagamihara(THREE, scene, renderer) {
+  const {tiles, tileMeters, columns, rows, elevation, photo} = window.sagamiharaTerrain;
+  const {spawn, roads, buildings} = window.sagamiharaOSM;
+  const [west, north, east, south] = tiles;
+  const width = (east - west) * tileMeters;
+  const depth = (south - north) * tileMeters;
+  const halfWidth = width / 2;
+  const halfDepth = depth / 2;
+  const [homeX, homeZ, homeYaw] = spawn;
+  const encoded = Uint8Array.from(atob(elevation), byte => byte.charCodeAt(0));
+  const samples = new DataView(encoded.buffer);
+  const sample = (x, z) => samples.getInt16((z * columns + x) * 2, true) / 10;
+
+  function groundAt(x, z) {
+    const gx = THREE.MathUtils.clamp((x / width + .5) * (columns - 1), 0, columns - 1);
+    const gz = THREE.MathUtils.clamp((z / depth + .5) * (rows - 1), 0, rows - 1);
+    const a = Math.min(Math.floor(gx), columns - 2);
+    const b = Math.min(Math.floor(gz), rows - 2);
+    const u = gx - a;
+    const v = gz - b;
+    const upperRight = sample(a + 1, b);
+    const lowerLeft = sample(a, b + 1);
+    if (u + v <= 1) return sample(a, b) * (1 - u - v) + upperRight * u + lowerLeft * v;
+    return sample(a + 1, b + 1) * (u + v - 1) + lowerLeft * (1 - u) + upperRight * (1 - v);
+  }
+
+  function coordinates(x, z) {
+    const tileX = (west + east) / 2 + x / tileMeters;
+    const tileZ = (north + south) / 2 + z / tileMeters;
+    const lon = tileX / 65536 * 360 - 180;
+    const lat = THREE.MathUtils.radToDeg(Math.atan(Math.sinh(Math.PI * (1 - tileZ / 32768))));
+    return `${lat.toFixed(5)}° N  ${lon.toFixed(5)}° E`;
+  }
+
+  const map = await new THREE.TextureLoader().loadAsync(photo);
+  map.colorSpace = THREE.SRGBColorSpace;
+  map.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(), 8);
+  const terrainGeometry = new THREE.PlaneGeometry(width, depth, columns - 1, rows - 1);
+  terrainGeometry.rotateX(-Math.PI / 2);
+  const terrainVertices = terrainGeometry.attributes.position;
+  for (let z = 0; z < rows; z++) {
+    for (let x = 0; x < columns; x++) terrainVertices.setY(z * columns + x, sample(x, z));
+  }
+  terrainGeometry.computeVertexNormals();
+  const terrain = new THREE.Mesh(terrainGeometry, new THREE.MeshStandardMaterial({map, roughness:1}));
+  terrain.receiveShadow = true;
+  scene.add(terrain);
+
+  // Render road surfaces from OSM centerlines and split the buildings into cullable groups.
+  const roadMeshes = [[], [], []];
+  const bridgeSpans = [];
+  for (const [roadWidth, rank, bridge, ...points] of roads) {
+    const target = roadMeshes[rank];
+    const bridgeStart = bridge ? groundAt(points[0], points[1]) + 1.2 : 0;
+    const bridgeEnd = bridge ? groundAt(points.at(-2), points.at(-1)) + 1.2 : 0;
+    for (let i = 0; i < points.length - 2; i += 2) {
+      const [x, z, nextX, nextZ] = points.slice(i, i + 4);
+      const dx = nextX - x;
+      const dz = nextZ - z;
+      const length = Math.hypot(dx, dz);
+      if (length < .1) continue;
+      const offsetX = -dz * roadWidth / (2 * length);
+      const offsetZ = dx * roadWidth / (2 * length);
+      const count = Math.ceil(length / 8);
+      const y0 = THREE.MathUtils.lerp(bridgeStart, bridgeEnd, i / (points.length - 2));
+      const y1 = THREE.MathUtils.lerp(bridgeStart, bridgeEnd, (i + 2) / (points.length - 2));
+      if (bridge) bridgeSpans.push({x,z,dx,dz,length2:length*length,y0,y1,half:roadWidth/2});
+      function vertex(progress, side) {
+        const px = THREE.MathUtils.clamp(x + dx * progress + offsetX * side, -halfWidth, halfWidth);
+        const pz = THREE.MathUtils.clamp(z + dz * progress + offsetZ * side, -halfDepth, halfDepth);
+        const ground = groundAt(px, pz) + .16 + rank * .035;
+        return [px, bridge ? Math.max(ground, THREE.MathUtils.lerp(y0, y1, progress)) : ground, pz];
+      }
+      let left = vertex(0, -1);
+      let right = vertex(0, 1);
+      for (let k = 1; k <= count; k++) {
+        const nextLeft = vertex(k / count, -1);
+        const nextRight = vertex(k / count, 1);
+        target.push(...left, ...right, ...nextLeft, ...right, ...nextRight, ...nextLeft);
+        left = nextLeft;
+        right = nextRight;
+      }
+    }
+  }
+  roadMeshes.forEach((vertices, rank) => {
+    const geometry = new THREE.BufferGeometry();
+    geometry.setAttribute('position', new THREE.Float32BufferAttribute(vertices, 3));
+    geometry.computeVertexNormals();
+    const finish = new THREE.MeshStandardMaterial({
+      color:[0x676763,0x565b60,0x4c5155][rank], roughness:1, side:THREE.DoubleSide
+    });
+    const surface = new THREE.Mesh(geometry, finish);
+    surface.receiveShadow = true;
+    scene.add(surface);
+  });
+
+  const cellSize = 320;
+  const cellKey = (x, z) => `${Math.floor(x / cellSize)},${Math.floor(z / cellSize)}`;
+  const cityCells = new Map();
+  for (const record of buildings) {
+    const key = cellKey(record[0], record[1]);
+    if (!cityCells.has(key)) cityCells.set(key, []);
+    cityCells.get(key).push(record);
+  }
+
+  const facadeCanvas = document.createElement('canvas');
+  facadeCanvas.width = facadeCanvas.height = 64;
+  const pen = facadeCanvas.getContext('2d');
+  pen.fillStyle = '#beb8a9';
+  pen.fillRect(0, 0, 64, 64);
+  for (const x of [11, 40]) {
+    for (const y of [13, 39]) {
+      pen.fillStyle = '#536575';
+      pen.fillRect(x, y, 15, 11);
+      pen.fillStyle = '#8698a3';
+      pen.fillRect(x + 1, y + 1, 7, 9);
+    }
+  }
+  const facade = new THREE.CanvasTexture(facadeCanvas);
+  facade.colorSpace = THREE.SRGBColorSpace;
+  const walls = new THREE.MeshStandardMaterial({map:facade, roughness:.9});
+  const volume = new THREE.BoxGeometry();
+  const facadeUV = volume.attributes.uv;
+  // Keep the roof and base on the blank part of the facade texture.
+  for (let i = 8; i < 16; i++) facadeUV.setY(i, .96);
+  const form = new THREE.Object3D();
+  const palette = [0xffffff,0xe2d2bb,0xe1e5e6,0xb9afa4,0xd0c6ba].map(color => new THREE.Color(color));
+  const cityMeshes = [];
+  for (const records of cityCells.values()) {
+    const group = new THREE.InstancedMesh(volume, walls, records.length);
+    records.forEach(([x,z,w,d,h,angle], i) => {
+      form.position.set(x, groundAt(x, z) + (h - 1) / 2, z);
+      form.scale.set(w, h + 1, d);
+      form.rotation.y = angle;
+      form.updateMatrix();
+      group.setMatrixAt(i, form.matrix);
+      group.setColorAt(i, palette[i % palette.length]);
+    });
+    group.computeBoundingSphere();
+    group.receiveShadow = true;
+    scene.add(group);
+    cityMeshes.push(group);
+  }
+
+  function streetHeight(x, z) {
+    let surface = groundAt(x, z);
+    for (const bridge of bridgeSpans) {
+      const t = ((x - bridge.x) * bridge.dx + (z - bridge.z) * bridge.dz) / bridge.length2;
+      if (t < 0 || t > 1) continue;
+      if (Math.hypot(x - bridge.x - bridge.dx * t, z - bridge.z - bridge.dz * t) < bridge.half) {
+        surface = Math.max(surface, THREE.MathUtils.lerp(bridge.y0, bridge.y1, t));
+      }
+    }
+    return surface;
+  }
+
+  function driverHeight(x, z) {
+    let surface = streetHeight(x, z);
+    for (const ox of [-cellSize, 0, cellSize]) {
+      for (const oz of [-cellSize, 0, cellSize]) {
+        for (const [bx,bz,w,d,h,angle] of cityCells.get(cellKey(x + ox, z + oz)) ?? []) {
+          if (Math.abs(x - bx) + Math.abs(z - bz) > w + d) continue;
+          const nx = (x - bx) * Math.cos(angle) - (z - bz) * Math.sin(angle);
+          const nz = (x - bx) * Math.sin(angle) + (z - bz) * Math.cos(angle);
+          if (Math.abs(nx) < w / 2 && Math.abs(nz) < d / 2) surface = Math.max(surface, groundAt(bx, bz) + h);
+        }
+      }
+    }
+    return surface + 2.3;
+  }
+
+  const bounds = new THREE.BufferGeometry().setFromPoints([
+    [-halfWidth, -halfDepth], [halfWidth, -halfDepth], [halfWidth, halfDepth], [-halfWidth, halfDepth]
+  ].map(([x,z]) => new THREE.Vector3(x, 244, z)));
+  const border = new THREE.LineLoop(bounds, new THREE.LineBasicMaterial({color:0xffce60, transparent:true, opacity:.8}));
+  border.visible = false;
+  scene.add(border);
+
+  return {width, depth, halfWidth, halfDepth, homeX, homeZ, homeYaw, groundAt, streetHeight, driverHeight, coordinates, border, cityMeshes};
+}
+
+function daylightSky(THREE) {
+  const material = new THREE.ShaderMaterial({
+    side:THREE.BackSide,
+    depthWrite:false,
+    fog:false,
+    vertexShader:`
+      varying vec3 direction;
+      void main() {
+        direction = position;
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
+      }
+    `,
+    fragmentShader:`
+      varying vec3 direction;
+      float hash(vec2 p) {
+        return fract(sin(dot(p, vec2(127.1, 311.7))) * 43758.5453);
+      }
+      float noise(vec2 p) {
+        vec2 corner = floor(p);
+        vec2 f = fract(p);
+        f = f * f * (3.0 - 2.0 * f);
+        return mix(mix(hash(corner), hash(corner + vec2(1,0)), f.x),
+                   mix(hash(corner + vec2(0,1)), hash(corner + vec2(1,1)), f.x), f.y);
+      }
+      void main() {
+        vec3 ray = normalize(direction);
+        float height = max(ray.y, 0.0);
+        vec3 color = mix(vec3(0.59, 0.74, 0.83), vec3(0.085, 0.30, 0.58),
+                         pow(clamp(height * 1.65, 0.0, 1.0), 0.55));
+        float sun = max(dot(ray, normalize(vec3(-0.60, 0.59, 0.54))), 0.0);
+        color += vec3(0.22, 0.14, 0.06) * pow(sun, 14.0);
+        color += vec3(0.94, 0.78, 0.46) * smoothstep(0.9995, 0.99983, sun);
+        vec2 cloudUV = ray.xz * 4.7 / (height + 0.20) + vec2(14.7, 3.1);
+        float cloud = noise(cloudUV) * 0.58 + noise(cloudUV * 2.03) * 0.26
+                    + noise(cloudUV * 4.11) * 0.11 + noise(cloudUV * 8.02) * 0.05;
+        float coverage = smoothstep(0.53, 0.75, cloud) * smoothstep(0.025, 0.16, ray.y);
+        color = mix(color, vec3(0.94, 0.92, 0.86), coverage * 0.83);
+        gl_FragColor = vec4(color, 1.0);
+        #include <colorspace_fragment>
+      }
+    `
+  });
+  const sky = new THREE.Mesh(new THREE.SphereGeometry(24200, 48, 28), material);
+  sky.frustumCulled = false;
+  sky.renderOrder = -100;
+  return sky;
+}
+
+async function distantLandscape(THREE, scene, renderer, world) {
+  const panorama = window.sagamiharaPanorama;
+  if (!panorama) return null;
+  const {tiles:[west,north,east,south], columns, rows, elevation, photo} = panorama;
+  const {tiles:playTiles, tileMeters, columns:playColumns, rows:playRows} = window.sagamiharaTerrain;
+  const centerX = (playTiles[0] + playTiles[2]) / 2;
+  const centerZ = (playTiles[1] + playTiles[3]) / 2;
+  const encoded = Uint8Array.from(atob(elevation), byte => byte.charCodeAt(0));
+  const samples = new DataView(encoded.buffer);
+  const read = (x, z) => samples.getInt16((z * columns + x) * 2, true) / 10;
+  function elevationAt(u, v) {
+    const x = u * (columns - 1);
+    const z = v * (rows - 1);
+    const ix = Math.min(Math.floor(x), columns - 2);
+    const iz = Math.min(Math.floor(z), rows - 2);
+    return THREE.MathUtils.lerp(
+      THREE.MathUtils.lerp(read(ix,iz), read(ix+1,iz), x - ix),
+      THREE.MathUtils.lerp(read(ix,iz+1), read(ix+1,iz+1), x - ix), z - iz
+    );
+  }
+
+  // Match every playable edge vertex before spreading out to the lower-resolution relief.
+  const coordinates = (start, end, tileCenter, playableHalf, playableSamples) => {
+    const values = [];
+    for (let grid = start; grid <= end; grid += .5) {
+      const meters = (grid - tileCenter) * tileMeters;
+      if (Math.abs(meters) > playableHalf + .001) values.push(meters);
+    }
+    for (let i = 0; i < playableSamples; i++) {
+      values.push(-playableHalf + 2 * playableHalf * (i / (playableSamples - 1)));
+    }
+    return values.sort((a,b) => a - b);
+  };
+  const xs = coordinates(west, east, centerX, world.halfWidth, playColumns);
+  const zs = coordinates(north, south, centerZ, world.halfDepth, playRows);
+  const position = [];
+  const uv = [];
+  const index = [];
+  for (const z of zs) {
+    for (const x of xs) {
+      const u = (centerX + x / tileMeters - west) / (east - west);
+      const v = (centerZ + z / tileMeters - north) / (south - north);
+      const offset = Math.max(Math.abs(x)-world.halfWidth, Math.abs(z)-world.halfDepth, 0);
+      const blend = THREE.MathUtils.smoothstep(offset, 0, 410);
+      const distantY = elevationAt(u, v);
+      position.push(x, blend === 1 ? distantY : THREE.MathUtils.lerp(world.groundAt(x,z),distantY,blend), z);
+      uv.push(u, 1-v);
+    }
+  }
+  for (let z = 0; z < zs.length - 1; z++) {
+    for (let x = 0; x < xs.length - 1; x++) {
+      const midpointX = (xs[x] + xs[x+1]) / 2;
+      const midpointZ = (zs[z] + zs[z+1]) / 2;
+      if (Math.abs(midpointX) < world.halfWidth && Math.abs(midpointZ) < world.halfDepth) continue;
+      const a = z * xs.length + x;
+      const b = a + xs.length;
+      index.push(a,b,a+1,b,b+1,a+1);
+    }
+  }
+  const texture = await new THREE.TextureLoader().loadAsync(photo);
+  texture.colorSpace = THREE.SRGBColorSpace;
+  texture.anisotropy = Math.min(renderer.capabilities.getMaxAnisotropy(),8);
+  const surface = new THREE.BufferGeometry();
+  surface.setAttribute('position',new THREE.Float32BufferAttribute(position,3));
+  surface.setAttribute('uv',new THREE.Float32BufferAttribute(uv,2));
+  surface.setIndex(index);
+  surface.computeVertexNormals();
+  const mountains = new THREE.Mesh(surface, new THREE.MeshStandardMaterial({map:texture,roughness:1}));
+  scene.add(mountains);
+  return mountains;
+}
+
+async function startSimulator(THREE) {
+  const viewport = document.querySelector('#viewport');
+  const simulator = document.querySelector('#simulator');
+  const launch = document.querySelector('#launch');
+  const reset = document.querySelector('#reset');
+  const view = document.querySelector('#view');
+  const driverView = document.querySelector('#driver-view');
+  const scenicView = document.querySelector('#scenic-view');
+  const boost = document.querySelector('#boost');
+  const coordinates = document.querySelector('#coordinates');
+  const boundary = document.querySelector('#boundary');
+  let cameraMode = 'scenic';
+  let fastTravel = false;
+  let needsRender = true;
+  const altitude = document.querySelector('#altitude');
+  const heading = document.querySelector('#heading');
+  const controls = [...document.querySelectorAll('[data-key]')];
+  const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+  const renderer = new THREE.WebGLRenderer({antialias:true});
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.domElement.setAttribute('aria-hidden', 'true');
+  renderer.domElement.hidden = true;
+  viewport.querySelector('.viewport-preview').after(renderer.domElement);
+
+  const scene = new THREE.Scene();
+  scene.background = new THREE.Color(0xb9d8ea);
+  scene.fog = new THREE.FogExp2(0xb9d8ea, .000105);
+  const camera = new THREE.PerspectiveCamera(56, 1, 8, 50000);
+  const lookAt = new THREE.Vector3();
+  const sky = daylightSky(THREE);
+  scene.add(sky);
+  renderer.shadowMap.enabled = true;
+  renderer.shadowMap.type = THREE.PCFShadowMap;
+  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+  scene.add(new THREE.HemisphereLight(0xd2e9ff, 0x8d8665, 1.45));
+  const sun = new THREE.DirectionalLight(0xffedcf, 2.35);
+  sun.castShadow = true;
+  sun.shadow.mapSize.set(2048, 2048);
+  Object.assign(sun.shadow.camera, {left:-100,right:100,top:100,bottom:-100,near:5,far:420});
+  sun.shadow.camera.updateProjectionMatrix();
+  sun.shadow.normalBias = .035;
+  sun.shadow.bias = -.0002;
+  scene.add(sun, sun.target);
+
+  const material = (color, options = {}) => new THREE.MeshStandardMaterial({color, roughness:.87, ...options});
+  function mesh(parent, geometry, surface, x, y, z) {
+    const result = new THREE.Mesh(geometry, surface);
+    result.position.set(x, y, z);
+    parent.add(result);
+    return result;
+  }
+  const world = await createSagamihara(THREE, scene, renderer);
+  const {width, depth, halfWidth, halfDepth, homeX, homeZ, homeYaw} = world;
+  const landscape = await distantLandscape(THREE, scene, renderer, world).catch(error => {
+    console.warn('Could not load the distant landscape', error);
+    return null;
+  });
+  const traceBuffer = new THREE.BufferAttribute(new Float32Array(16384 * 3), 3);
+  traceBuffer.setUsage(THREE.DynamicDrawUsage);
+  const traceGeometry = new THREE.BufferGeometry();
+  traceGeometry.setAttribute('position', traceBuffer);
+  const trace = new THREE.Line(traceGeometry, new THREE.LineBasicMaterial({color:0xffca4a,depthTest:false}));
+  trace.frustumCulled = false;
+  trace.renderOrder = 1;
+  trace.visible = false;
+  scene.add(trace);
+  const marker = mesh(scene, new THREE.CircleGeometry(32, 24), new THREE.MeshBasicMaterial({
+    color:0xffefaa, depthTest:false
+  }), homeX, 253, homeZ);
+  marker.rotation.x = -Math.PI / 2;
+  marker.renderOrder = 2;
+  marker.visible = false;
+  let traceCount = 0;
+  function recordRoute(x, z) {
+    const last = traceCount - 1;
+    if (last >= 0 && Math.hypot(x - traceBuffer.getX(last), z - traceBuffer.getZ(last)) < 11) return;
+    if (traceCount === traceBuffer.count) {
+      traceBuffer.array.copyWithin(0, 3072);
+      traceCount -= 1024;
+    }
+    traceBuffer.setXYZ(traceCount++, x, 249, z);
+    traceBuffer.needsUpdate = true;
+    traceGeometry.setDrawRange(0, traceCount);
+  }
+  recordRoute(homeX, homeZ);
+
+  const drone = new THREE.Group();
+  scene.add(drone);
+  const body = new THREE.Group();
+  drone.add(body);
+  const shell = material(0xba412b);
+  const dark = material(0x172525);
+  const prop = material(0xaabdb8);
+  const frontMarker = material(0xb2f7df);
+  const rotors = [];
+  mesh(body,new THREE.BoxGeometry(.88,.26,1.41),shell,0,0,0);
+  mesh(body,new THREE.BoxGeometry(.66,.13,.85),dark,0,.17,.12);
+  mesh(body,new THREE.BoxGeometry(.47,.24,.28),dark,0,-.14,-.66);
+  const lens = mesh(body,new THREE.CylinderGeometry(.095,.095,.06,20),material(0x53b3ae),0,-.14,-.82);
+  lens.rotation.x = Math.PI/2;
+  for (const x of [-1.17,1.17]) {
+    for (const z of [-.97,.97]) {
+      const arm = mesh(body,new THREE.BoxGeometry(Math.hypot(x,z),.13,.19),dark,x/2,-.02,z/2);
+      arm.rotation.y = -Math.atan2(z,x);
+      mesh(body,new THREE.CylinderGeometry(.23,.22,.22,16),shell,x,.04,z);
+      if (z < 0) mesh(body,new THREE.BoxGeometry(.18,.11,.09),frontMarker,x,.05,z-.22);
+      const rotor = new THREE.Group();
+      rotor.position.set(x,.19,z);
+      body.add(rotor);
+      mesh(rotor,new THREE.BoxGeometry(1.05,.034,.13),prop,0,0,0);
+      mesh(rotor,new THREE.CylinderGeometry(.09,.09,.07,12),dark,0,.025,0);
+      rotors.push(rotor);
+    }
+    mesh(body,new THREE.BoxGeometry(.58,.10,.15),dark,x*.42,-.24,.43);
+    mesh(body,new THREE.BoxGeometry(.58,.10,.15),dark,x*.42,-.24,-.43);
+  }
+  drone.traverse(part => { if (part.isMesh) part.castShadow = true; });
+
+  const keys = new Set();
+  const pointers = new Map();
+  const validKeys = new Set(controls.map(button => button.dataset.key));
+  const position = new THREE.Vector3(homeX, 0, homeZ);
+  const clamp = THREE.MathUtils.clamp;
+  let yaw = homeYaw;
+  let driverYaw = homeYaw;
+  let mode = 'ready';
+  let previousTime;
+  function setMode(next) {
+    mode = next;
+    needsRender = true;
+    launch.textContent = next === 'ready' ? 'ขึ้นบิน' : 'ลงจอด';
+    launch.disabled = next === 'landing' || next === 'takeoff';
+    controls.forEach(button => { button.disabled = next !== 'flying'; });
+    if (next !== 'flying') clearInputs();
+    status.textContent = {
+      ready:'กดขึ้นบินเพื่อสำรวจซากามิฮาระ',
+      takeoff:'กำลังขึ้นบิน…',
+      flying:'ลูกศรควบคุมทิศทาง · W/S ปรับความสูง',
+      landing:'กำลังลดระดับเพื่อลงจอด…'
+    }[next];
+  }
+  function clearInputs() {
+    keys.clear();
+    pointers.clear();
+  }
+  function resize() {
+    const {clientWidth:width,clientHeight:height} = viewport;
+    if (!width || !height) return;
+    camera.aspect = width/height;
+    camera.updateProjectionMatrix();
+    renderer.setSize(width,height,false);
+    needsRender = true;
+  }
+  new ResizeObserver(resize).observe(viewport);
+  resize();
+  reset.disabled = false;
+  view.disabled = false;
+  driverView.disabled = false;
+  scenicView.disabled = false;
+  boost.disabled = false;
+  function switchCamera(next) {
+    cameraMode = cameraMode === next ? 'chase' : next;
+    const overview = cameraMode === 'map';
+    view.setAttribute('aria-pressed', String(overview));
+    driverView.setAttribute('aria-pressed', String(cameraMode === 'driver'));
+    scenicView.setAttribute('aria-pressed', String(cameraMode === 'scenic'));
+    trace.visible = marker.visible = world.border.visible = overview;
+    camera.near = overview || cameraMode === 'scenic' ? 8 : .6;
+    camera.updateProjectionMatrix();
+    scene.fog.density = overview ? .000035 : .000105;
+    needsRender = true;
+    simulator.focus({preventScroll:true});
+  }
+  scenicView.addEventListener('click', () => switchCamera('scenic'));
+  view.addEventListener('click', () => switchCamera('map'));
+  driverView.addEventListener('click', () => switchCamera('driver'));
+  boost.addEventListener('click', () => {
+    fastTravel = !fastTravel;
+    boost.setAttribute('aria-pressed', String(fastTravel));
+    simulator.focus({preventScroll:true});
+  });
+  setMode('ready');
+  launch.addEventListener('click', () => {
+    if (mode === 'ready') {
+      if (cameraMode === 'scenic') switchCamera('scenic');
+      setMode('takeoff');
+    } else if (mode === 'flying') setMode('landing');
+    simulator.focus({preventScroll:true});
+  });
+  reset.addEventListener('click', () => {
+    position.set(homeX, 0, homeZ);
+    yaw = driverYaw = homeYaw;
+    traceCount = 0;
+    recordRoute(homeX, homeZ);
+    setMode('ready');
+    simulator.focus({preventScroll:true});
+  });
+  simulator.addEventListener('keydown', event => {
+    if (mode !== 'flying' || !validKeys.has(event.code) || event.ctrlKey || event.metaKey || event.altKey) return;
+    event.preventDefault();
+    keys.add(event.code);
+  });
+  window.addEventListener('keyup', event => keys.delete(event.code));
+  window.addEventListener('blur', clearInputs);
+  simulator.addEventListener('focusout', event => {
+    if (!simulator.contains(event.relatedTarget)) keys.clear();
+  });
+  for (const button of controls) {
+    button.addEventListener('pointerdown', event => {
+      if (mode !== 'flying' || event.button !== 0) return;
+      button.setPointerCapture(event.pointerId);
+      pointers.set(event.pointerId,button.dataset.key);
+    });
+    for (const name of ['pointerup','pointercancel','lostpointercapture']) {
+      button.addEventListener(name, event => pointers.delete(event.pointerId));
+    }
+  }
+  const active = code => Number(keys.has(code) || [...pointers.values()].includes(code));
+
+  renderer.setAnimationLoop(time => {
+    const dt = Math.min((time - (previousTime ?? time))/1000,.10);
+    previousTime = time;
+    if (mode === 'ready' && !needsRender) return;
+    needsRender = false;
+    let forward = 0;
+    let sideways = 0;
+    if (mode === 'takeoff') {
+      position.y = Math.min(18, position.y + 14 * dt);
+      if (position.y === 18) setMode('flying');
+    } else if (mode === 'landing') {
+      position.y = Math.max(0, position.y - Math.max(8, position.y * .7) * dt);
+      if (position.y === 0) setMode('ready');
+    } else if (mode === 'flying') {
+      position.y = clamp(position.y + (active('KeyW') - active('KeyS')) * 21 * dt, 0, 380);
+      if (position.y === 0) setMode('ready');
+      else {
+        const turn = active('KeyD') - active('KeyA');
+        yaw += turn * 1.65 * dt;
+        forward = active('ArrowUp') - active('ArrowDown');
+        sideways = active('ArrowRight') - active('ArrowLeft');
+        const speed = (fastTravel ? 125 : 28) * dt / Math.max(1, Math.hypot(forward, sideways));
+        const x = clamp(position.x + (Math.sin(yaw)*forward + Math.cos(yaw)*sideways)*speed, -halfWidth, halfWidth);
+        const z = clamp(position.z + (-Math.cos(yaw)*forward + Math.sin(yaw)*sideways)*speed, -halfDepth, halfDepth);
+        if (x !== position.x || z !== position.z) {
+          driverYaw = Math.atan2(x - position.x, position.z - z);
+          recordRoute(x, z);
+        } else if (turn) driverYaw = yaw;
+        position.x = x;
+        position.z = z;
+      }
+    }
+    const {x, y, z} = position;
+    const ground = world.streetHeight(x, z);
+    drone.position.set(x, ground + y + .32, z);
+    drone.rotation.y = -yaw;
+    body.rotation.x = -forward*.2;
+    body.rotation.z = -sideways*.2;
+    if (mode !== 'ready' && !reducedMotion.matches) {
+      rotors.forEach((rotor,index) => { rotor.rotation.y += (index%2 ? 1 : -1)*29*dt; });
+    }
+
+    const overview = cameraMode === 'map';
+    const scenic = cameraMode === 'scenic';
+    if (landscape) landscape.visible = !overview;
+    drone.visible = cameraMode === 'chase';
+    if (overview) {
+      const halfField = Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+      camera.position.set(0, 240 + 1.12 * Math.max(depth, width / camera.aspect) / (2 * halfField), .001);
+      lookAt.set(0, 70, 0);
+      marker.position.set(x, 253, z);
+    } else if (scenic) {
+      const driftX = (x - homeX) * .25;
+      const driftZ = (z - homeZ) * .25;
+      camera.position.set(1350 + driftX, 1250 + y * .55, 1640 + driftZ);
+      lookAt.set(-5300 + driftX, 165, -1850 + driftZ);
+    } else if (cameraMode === 'driver') {
+      const eye = world.driverHeight(x, z);
+      camera.position.set(x, eye, z);
+      lookAt.set(x + Math.sin(driverYaw) * 24, eye + .18, z - Math.cos(driverYaw) * 24);
+    } else {
+      const dx = Math.sin(yaw);
+      const dz = -Math.cos(yaw);
+      const cameraX = x - dx * 38;
+      const cameraZ = z - dz * 38;
+      camera.position.set(cameraX, Math.max(ground + y + 18, world.groundAt(cameraX, cameraZ) + 4), cameraZ);
+      lookAt.set(x + dx * 44, ground + y * .68 + 3, z + dz * 44);
+    }
+    sun.castShadow = !overview && !scenic;
+    sun.target.position.set(x, ground, z);
+    sun.position.set(x - 110, ground + 165, z + 78);
+    for (const cell of world.cityMeshes) {
+      const distance = Math.hypot(x - cell.boundingSphere.center.x, z - cell.boundingSphere.center.z);
+      cell.visible = overview || scenic || distance < 2350;
+      cell.castShadow = !overview && !scenic && distance < 320;
+    }
+    const atEdge = Math.abs(x) >= halfWidth - .001 || Math.abs(z) >= halfDepth - .001;
+    boundary.hidden = !atEdge;
+    const location = world.coordinates(x, z);
+    if (coordinates.textContent !== location) coordinates.textContent = location;
+    camera.lookAt(lookAt);
+    sky.position.copy(camera.position);
+    const altitudeText = `${position.y.toFixed(1)} m`;
+    const headingText = `${String((Math.round(yaw*180/Math.PI)%360+360)%360).padStart(3,'0')}°`;
+    if (altitude.textContent !== altitudeText) altitude.textContent = altitudeText;
+    if (heading.textContent !== headingText) heading.textContent = headingText;
+    renderer.render(scene,camera);
+    if (renderer.domElement.hidden) renderer.domElement.hidden = false;
+  });
+}
+</script>
+</body>
+</html>
