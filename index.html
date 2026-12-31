@@ -106,6 +106,12 @@ section.content{padding-block:clamp(40px,6vw,72px);border-bottom:1px solid var(-
 .card p{margin-bottom:0}
 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:22px}
 .card,.check{border:1px solid var(--line);background:var(--surface);padding:clamp(17px,2.4vw,24px);border-radius:14px}
+.practice-video-section{padding-top:clamp(40px,6vw,72px)}
+.practice-video-frame{overflow:hidden;border:1px solid #d9deeb;border-radius:20px;background:#202a45;box-shadow:var(--shadow)}
+.practice-player{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#202a45}
+.reflection-card{max-width:900px;padding:clamp(20px,4vw,40px);border:1px solid var(--line);border-radius:18px;background:var(--surface);box-shadow:var(--shadow)}
+.reflection-card p{margin-bottom:1.15em;color:var(--sub)}
+.reflection-card p:last-child{margin-bottom:0}
 .rule-grid{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(0,1fr);gap:24px;align-items:start}
 details{border-block-start:1px solid var(--line)}
 details:last-of-type{border-block-end:1px solid var(--line)}
@@ -244,6 +250,24 @@ footer{background:var(--indigo-soft);color:var(--indigo-dark);font-size:.85rem}
     <li><a href="https://www.mlit.go.jp/koku/operation.html">การแจ้งแผนและสมุดบันทึกการบิน ↗</a></li>
     <li><a href="https://www.ossportal.dips.mlit.go.jp/portal/top/?lang=en">ระบบ DIPS 2.0 ↗</a></li>
   </ul>
+</section>
+<section class="content practice-video-section" aria-labelledby="practice-video-title">
+  <h2 id="practice-video-title">ฝึกบินโดรนนอกสถานที่</h2>
+  <div class="practice-video-frame">
+    <video class="practice-player" controls playsinline preload="metadata" aria-label="วิดีโอฝึกบินโดรนนอกสถานที่">
+      <source src="./video-output-319769DA-56F7-453D-9979-E8C24B71BBB0-1_compressed-2.mp4" type="video/mp4">
+      เบราว์เซอร์ของคุณไม่รองรับการเล่นวิดีโอ
+    </video>
+  </div>
+</section>
+<section class="content" aria-labelledby="reflection-title">
+  <h2 id="reflection-title">รีเฟลกชันการฝึกปฏิบัตินอกสถานที่</h2>
+  <div class="reflection-card">
+    <p>วันนี้ที่ได้มาฝึกบินโดรนนอกสถานที่ เป็นการฝึกบินโดรนครั้งที่สอง หลังจากที่เคยฝึกบินภายในมหาวิทยาลัย เมื่อเทียบกับสัปดาห์ที่แล้ว รู้สึกว่าตัวเองบินเก่งขึ้นและกล้าบินมากขึ้นด้วย เนื่องจากสถานที่ในวันนี้มีพื้นที่กว้างและมีสิ่งกีดขวางน้อยกว่าในมหาวิทยาลัย อีกทั้งวันนี้ยังได้ใช้โดรนลำเล็ก จึงทำให้รู้สึกกลัวน้อยลง</p>
+    <p>นอกจากนี้ยังได้รับความรู้เพิ่มเติมว่า โดรนขนาดใหญ่และโดรนขนาดเล็กไม่สามารถใช้มาตรฐานความสูงในการบินเดียวกันได้ โดรนขนาดใหญ่สามารถบินได้สูงกว่าและทนต่อลมได้ดีกว่า ส่วนโดรนขนาดเล็กต้องระมัดระวังเรื่องลมมากกว่า เมื่อได้ทดลองบินจริงก็พบว่าภาพจากโดรนลำเล็กมีความนิ่งน้อยกว่าโดรนลำใหญ่</p>
+    <p>อีกหนึ่งสิ่งที่ประทับใจในวันนี้คืออาหาร อาจารย์จัดเตรียมอาหารไว้อย่างเต็มที่ และยังได้นั่งพูดคุยรับประทานอาหารร่วมกัน บรรยากาศเหมือนการปิกนิกกับครอบครัว เป็นช่วงเวลาที่สนุกมาก และจะเป็นหนึ่งในความทรงจำที่ดีจากการมาแลกเปลี่ยนที่ญี่ปุ่นอย่างแน่นอน</p>
+    <p>หากมีโอกาสในอนาคต ก็อยากซื้อโดรนเป็นของตัวเอง และจัดกิจกรรมดี ๆ แบบที่อาจารย์จัดให้พวกเราในวันนี้บ้าง</p>
+  </div>
 </section>
 </div>
 </main>
